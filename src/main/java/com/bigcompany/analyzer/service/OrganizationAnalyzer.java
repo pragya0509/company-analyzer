@@ -60,32 +60,11 @@ public class OrganizationAnalyzer {
         if (ceoCount > 1) {
             throw new IllegalStateException("Multiple CEOs found: " + ceoCount);
         }
-        
-        // Check for cycles
-        detectCycles();
+
     }
-    
-    /**
-     * Detects cycles in the reporting structure.
-     */
-    private void detectCycles() {
-        for (Employee employee : employees) {
-            if (!employee.isCEO()) {
-                Map<String, Boolean> visited = new HashMap<>();
-                Employee current = employee;
-                while (current != null) {
-                    if (visited.containsKey(current.getId())) {
-                        throw new IllegalStateException(
-                            "Cycle detected in reporting structure for employee: " + 
-                            employee.getId() + " (" + employee.getFullName() + ")");
-                    }
-                    visited.put(current.getId(), true);
-                    current = current.getManager();
-                }
-            }
-        }
-    }
-    
+
+
+
     /**
      * Analyzes the organization and prints findings to console.
      */
@@ -198,57 +177,7 @@ public class OrganizationAnalyzer {
         }
         System.out.println();
     }
-    
-    /**
-     * Gets the list of managers who are underpaid.
-     * Used for testing purposes.
-     */
-    public List<Employee> getUnderpaidManagers() {
-        List<Employee> result = new ArrayList<>();
-        for (Employee employee : employees) {
-            if (employee.isManager()) {
-                double avgSubordinateSalary = employee.getAverageSubordinateSalary();
-                double minSalary = avgSubordinateSalary * (1 + MIN_SALARY_INCREASE);
-                if (employee.getSalary() < minSalary) {
-                    result.add(employee);
-                }
-            }
-        }
-        return result;
-    }
-    
-    /**
-     * Gets the list of managers who are overpaid.
-     * Used for testing purposes.
-     */
-    public List<Employee> getOverpaidManagers() {
-        List<Employee> result = new ArrayList<>();
-        for (Employee employee : employees) {
-            if (employee.isManager()) {
-                double avgSubordinateSalary = employee.getAverageSubordinateSalary();
-                double maxSalary = avgSubordinateSalary * (1 + MAX_SALARY_INCREASE);
-                if (employee.getSalary() > maxSalary) {
-                    result.add(employee);
-                }
-            }
-        }
-        return result;
-    }
-    
-    /**
-     * Gets the list of employees with too long reporting lines.
-     * Used for testing purposes.
-     */
-    public List<Employee> getEmployeesWithLongReportingLines() {
-        List<Employee> result = new ArrayList<>();
-        for (Employee employee : employees) {
-            if (!employee.isCEO() && employee.getManagersToCEO() > MAX_REPORTING_LEVELS) {
-                result.add(employee);
-            }
-        }
-        return result;
-    }
-    
+
     public Employee getCEO() {
         return ceo;
     }

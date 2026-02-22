@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * Service to read employee data from CSV file.
  */
-public class EmployeeCSVReader {
+public class EmployeeCSVReader implements Reader{
     
     /**
      * Reads employees from a CSV file.
@@ -19,10 +19,11 @@ public class EmployeeCSVReader {
      * 
      * @param filePath path to CSV file
      * @return list of employees
-     * @throws IOException if file cannot be read
      * @throws IllegalArgumentException if CSV format is invalid
+     * @throws RuntimeException if file cannot be read
      */
-    public List<Employee> readEmployees(String filePath) throws IOException {
+    @Override
+    public List<Employee> readEmployees(String filePath) {
         List<Employee> employees = new ArrayList<>();
         
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -47,6 +48,8 @@ public class EmployeeCSVReader {
                         "Error parsing line " + lineNumber + ": " + line + " - " + e.getMessage(), e);
                 }
             }
+        } catch (IOException e) {
+            throw new RuntimeException("Error reading file: " + filePath, e);
         }
         
         return employees;
@@ -94,3 +97,5 @@ public class EmployeeCSVReader {
                            managerId.isEmpty() ? null : managerId);
     }
 }
+
+

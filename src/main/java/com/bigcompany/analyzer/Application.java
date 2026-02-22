@@ -3,6 +3,7 @@ package com.bigcompany.analyzer;
 import com.bigcompany.analyzer.model.Employee;
 import com.bigcompany.analyzer.service.EmployeeCSVReader;
 import com.bigcompany.analyzer.service.OrganizationAnalyzer;
+import com.bigcompany.analyzer.service.Reader;
 
 import java.io.IOException;
 import java.util.List;
@@ -14,17 +15,18 @@ import java.util.List;
 public class Application {
     
     public static void main(String[] args) {
+
         if (args.length == 0) {
             System.err.println("Usage: java -jar organization-analyzer.jar <path-to-csv-file>");
             System.err.println("Example: java -jar organization-analyzer.jar employees.csv");
             System.exit(1);
         }
-        
+
         String filePath = args[0];
         
         try {
             // Read employees from CSV
-            EmployeeCSVReader reader = new EmployeeCSVReader();
+            Reader reader = new EmployeeCSVReader();
             List<Employee> employees = reader.readEmployees(filePath);
             
             System.out.println("Successfully loaded " + employees.size() + " employees from " + filePath);
