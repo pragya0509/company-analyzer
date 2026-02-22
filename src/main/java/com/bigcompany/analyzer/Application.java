@@ -5,7 +5,6 @@ import com.bigcompany.analyzer.service.EmployeeCSVReader;
 import com.bigcompany.analyzer.service.OrganizationAnalyzer;
 import com.bigcompany.analyzer.service.Reader;
 
-import java.io.IOException;
 import java.util.List;
 
 /**
@@ -36,9 +35,6 @@ public class Application {
             OrganizationAnalyzer analyzer = new OrganizationAnalyzer(employees);
             analyzer.analyze();
             
-        } catch (IOException e) {
-            System.err.println("Error reading file: " + e.getMessage());
-            System.exit(1);
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.err.println("Error processing data: " + e.getMessage());
             System.exit(1);

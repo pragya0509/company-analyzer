@@ -167,7 +167,7 @@ class EmployeeCSVReaderTest {
     @Test
     void testFileNotFound() {
         EmployeeCSVReader reader = new EmployeeCSVReader();
-        assertThrows(IOException.class, () -> {
+        assertThrows(RuntimeException.class, () -> {
             reader.readEmployees("nonexistent.csv");
         });
     }
